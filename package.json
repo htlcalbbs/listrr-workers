@@ -1,0 +1,37 @@
+{
+  "name": "listrr-workers",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers version of Listrr - automated Trakt.tv list management",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "tsc",
+    "deploy": "wrangler deploy",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production",
+    "test": "vitest",
+    "db:migrate": "wrangler d1 migrations apply listrr-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply listrr-db --remote",
+    "db:create": "wrangler d1 migrations create listrr-db",
+    "pages:build": "npm run build",
+    "pages:deploy": "wrangler deploy --env production",
+    "setup": "node setup-cloudflare.js",
+    "setup:secrets": "echo 'Please check secrets-example.txt for commands to set secrets'"
+  },
+  "keywords": ["trakt", "automation", "lists", "movies", "tv-shows", "cloudflare-workers"],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@cloudflare/workers-types": "^4.20250617.0",
+    "hono": "^4.6.3",
+    "jose": "^5.9.6",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.3",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.5",
+    "wrangler": "^4.20.1"
+  }
+}

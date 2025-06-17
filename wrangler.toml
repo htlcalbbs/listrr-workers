@@ -1,0 +1,77 @@
+name = "listrr-workers"
+main = "src/index.ts"
+compatibility_date = "2024-06-17"
+compatibility_flags = ["nodejs_compat"]
+
+# Default/development environment
+[vars]
+ENVIRONMENT = "development"
+
+# Production environment (deployed via GitHub integration)
+[env.production]
+name = "listrr-workers"
+vars = { ENVIRONMENT = "production" }
+
+# Staging environment
+[env.staging]
+name = "listrr-workers-staging"
+vars = { ENVIRONMENT = "staging" }
+
+# Database configuration for development
+[[d1_databases]]
+binding = "DB"
+database_name = "listrr-db"
+database_id = "338e2792-f6f9-4875-90e1-3c447b7eed45"
+
+# Production database
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "listrr-db-production"
+database_id = "1d4be877-7c9b-45c9-8f0f-4351c88a19fc"
+
+# Staging database
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "listrr-db-staging"
+database_id = "fd896e08-549b-4d70-b0e6-2550dc9d62c1"
+
+# KV storage for development
+[[kv_namespaces]]
+binding = "CACHE"
+id = "156faca686984f0e91a29d262a13917c"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "2aa722f9a57b4519ae30d73c4f2a1101"
+
+# Production KV storage
+[[env.production.kv_namespaces]]
+binding = "CACHE"
+id = "8828dcf65c7846ee8442e15be62551f7"
+
+[[env.production.kv_namespaces]]
+binding = "SESSIONS"
+id = "f5bfb73fb74b47fb886e402fbc53401f"
+
+# Staging KV storage
+[[env.staging.kv_namespaces]]
+binding = "CACHE"
+id = "07fd8c672605471aa4b59cdc3d53ce66"
+
+[[env.staging.kv_namespaces]]
+binding = "SESSIONS"
+id = "916264c31b764a85905e51736a073bc1"
+
+# Secret variables (set via wrangler secret put)
+# Development secrets: wrangler secret put SECRET_NAME
+# Staging secrets: wrangler secret put SECRET_NAME --env staging
+# Production secrets: wrangler secret put SECRET_NAME --env production
+#
+# Required secrets:
+# - TRAKT_CLIENT_ID
+# - TRAKT_CLIENT_SECRET  
+# - GITHUB_CLIENT_ID
+# - GITHUB_CLIENT_SECRET
+# - DISCORD_CLIENT_ID
+# - DISCORD_CLIENT_SECRET
+# - JWT_SECRET
