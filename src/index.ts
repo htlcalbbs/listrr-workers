@@ -31,6 +31,24 @@ app.use('*', cors({
   credentials: true,
 }));
 
+// Root endpoint
+app.get('/', (c) => {
+  return c.json({
+    name: 'Listrr Workers API',
+    version: '1.0.0',
+    description: 'Automated Trakt.tv list management service',
+    environment: c.env.ENVIRONMENT,
+    endpoints: {
+      health: '/health',
+      auth: '/api/auth/*',
+      lists: '/api/lists/*',
+      trakt: '/api/trakt/*',
+      user: '/api/user/*'
+    },
+    documentation: 'https://github.com/htlcalbbs/listrr-workers'
+  });
+});
+
 // Health check endpoint
 app.get('/health', (c) => {
   return c.json({ 
